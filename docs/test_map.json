@@ -1,0 +1,56 @@
+{
+	"title": "Portal Panic",
+	"sweeps": [
+		{"label": "Every chamber's reference portals reach the goal; every pair flown, no clipping, speed kept (content report)", "file": "docs/chamber_report.txt", "prefixes": ["RESULT:"], "ok_pattern": "every chamber's reference portals reach the goal"}
+	],
+	"blueprint": [
+		{"id": "T01", "text": "Portal placement rejects invalid surfaces.",
+			"how": "Portals can only go on a chamber's slots, each checked to sit on a real wall face. A tap anywhere else is refused with a reason; the same slot twice, or a slot that doesn't exist, makes no portals; a saved portal on a slot that doesn't exist is dropped.",
+			"tests": ["test_portal.gd::test_t01_portals_only_go_on_valid_surfaces"],
+			"bot": ["a tap off the glowing strips places no portal (T01)", "both portals placed by tapping the strips"]},
+		{"id": "T02", "text": "Exiting velocity transform preserves speed within tolerance.",
+			"how": "Going through a portal rotates the velocity from portal A's 'into the wall' direction onto portal B's 'out of the wall' normal - a pure rotation, so the speed is kept. Checked for every pair of wall directions at three angles (worst under 2% including the step's motion), and in the content report for every portal trip in 768 flights (0.0000% change).",
+			"tests": ["test_portal.gd::test_t02_portals_keep_the_speed"],
+			"bot": ["LAUNCH: the ball flies", "into the goal"]},
+		{"id": "T03", "text": "Cooldown prevents immediate re-entry loop.",
+			"how": "For 0.18 s after coming out of a portal, portals are ignored. Two floor portals that would bounce the ball back and forth forever end in a normal flight, and no second trip happens during the cooldown.",
+			"tests": ["test_portal.gd::test_t03_cooldown_prevents_reentry_loops"]},
+		{"id": "T04", "text": "Ball does not clip wall.",
+			"how": "The ball moves in sub-steps no longer than a third of its radius and is pushed out of any wall it touches; coming out of a portal next to a corner it starts from the portal's middle. In every chamber and many portal pairs, and in all 768 report flights, it never sinks into a wall; a ball at 3,000 units a second doesn't tunnel through one.",
+			"tests": ["test_portal.gd::test_t04_the_ball_never_clips_into_a_wall"]},
+		{"id": "T05", "text": "Reset restores exact positions.",
+			"how": "Every launch is a fresh flight from the launcher's exact position and velocity, with the blocker walls rebuilt from their spots; RESET mid-flight drops the flight, so everything is back exactly. The same launch flies the same way every time.",
+			"tests": ["test_portal.gd::test_t05_reset_restores_exact_positions", "test_flow.gd::test_full_screen_flow_and_state_machine"],
+			"bot": ["RESET stops the flight and puts everything back (T05)"]},
+		{"id": "T06", "text": "All levels have reference solutions.",
+			"how": "Each chamber stores a reference portal pair (and blocker spots) that reaches the goal through a portal with exactly the chamber's par bounces; with no portals the ball misses. The content report flies every pair in every chamber and counts 1 to 3 distinct solutions each.",
+			"tests": ["test_portal.gd::test_t06_every_chamber_has_a_reference_solution"]}
+	],
+	"matrix": [
+		{"case": "Cold start", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine"], "bot": ["home: every text has enough contrast"]},
+		{"case": "First tutorial", "how": "PLAY goes straight into the first chamber; hints point at the two strips that solve it, then at LAUNCH.", "bot": ["the first chamber is guided", "three stars: first launch, at par"]},
+		{"case": "Interruption / phone call", "how": "Simulated: the OS 'focus out' notification. Portals are saved as they're placed. A real call needs a device.", "bot": ["the portal is on disk"]},
+		{"case": "App background then resume", "tests": ["test_flow.gd::test_full_screen_flow_and_state_machine", "test_kit.gd::test_flush_saves_every_change_even_without_commit"], "bot": ["the portal is on disk"]},
+		{"case": "Rapid double tapping", "how": "Taps on the board are ignored while the ball flies; LAUNCH and RESET are one button; a win is recorded once and stars only go up.", "tests": ["test_portal.gd::test_stars_unlocks_and_themes"], "soak": true},
+		{"case": "Swipe off-screen", "how": "Placing is by tap; a touch that isn't on a strip is refused.", "tests": ["test_portal.gd::test_t01_portals_only_go_on_valid_surfaces"], "soak": true},
+		{"case": "Orientation / aspect mismatch", "how": "Portrait is locked in the project settings. Layouts are checked from a 360 x 640 phone to a 768 x 1024 tablet; the chamber scales to fit.", "sizes": 4},
+		{"case": "30 fps vs 60 fps", "how": "The flight is stepped at a fixed 1/120 s however fast frames come, so it flies the same at any frame rate.", "tests": ["test_portal.gd::test_t05_reset_restores_exact_positions"]},
+		{"case": "Mute and reduced motion", "tests": ["test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute", "test_kit.gd::test_reduce_motion_switch_disables_slow_motion"]},
+		{"case": "No connectivity", "how": "No script uses a network API and the Android export requests no network permission.", "tests": ["test_kit.gd::test_game_needs_no_network"]},
+		{"case": "Invalid save file", "tests": ["test_save_store.gd::test_corrupt_main_file_recovers_from_backup", "test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing", "test_save_store.gd::test_invalid_fields_are_repaired_field_by_field", "test_portal.gd::test_save_repair"]},
+		{"case": "Full replay / reset", "tests": ["test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings", "test_flow.gd::test_full_screen_flow_and_state_machine"]},
+		{"case": "Completion twice in one frame", "how": "Recording the same win twice changes nothing; stars only go up.", "tests": ["test_portal.gd::test_stars_unlocks_and_themes"]},
+		{"case": "Launch on small screen", "bot_label": "360x640"},
+		{"case": "Larger text", "large_text": true, "tests": ["test_kit.gd::test_larger_text_scales_fonts"]},
+		{"case": "Random stress", "how": "Extra to the blueprint's list: 180 random portal pairs and blocker spots across every chamber all end cleanly (goal, pit, stop or time) within the time limit.", "tests": ["test_portal.gd::test_random_stress"]},
+		{"case": "Misses, chambers and the notebook", "how": "A miss leaves the flight as a ghost trail; chambers open in order; themes open at 5 and 10 solved; the notebook draws each solved flight.", "tests": ["test_portal.gd::test_stars_unlocks_and_themes"], "bot": ["a miss leaves a ghost trail", "the first page"]}
+	],
+	"not_tested": [
+		"Play by real people on a physical phone.",
+		"Sound by ear. Levels, lengths and the loop seam were checked numerically only.",
+		"iOS export (needs macOS and Xcode) and release-signed Android builds.",
+		"The web build was exported but not opened in a browser for this report.",
+		"Whether people find the solutions discoverable rather than lucky (the chambers were generated and curated).",
+		"Incoming calls and low-memory kills on real hardware (the app-pause path was simulated)."
+	]
+}

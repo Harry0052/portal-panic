@@ -1,0 +1,1589 @@
+{
+	"_comment": "Portal Panic chambers (world units; each chamber is 360 x 560, y down). See scripts/game/chamber.gd for the format. Chambers were proposed by tools/generate.gd and kept only if, with no portals, the ball misses and just one to four portal pairs win; 'solution' is a reference pair [slot A, slot B] (with blocker spots) checked by tests/test_portal.gd and tools/chamber_report.gd. 'par_bounces' is how often the reference flight bounces.",
+	"tuning": {
+		"ball_r": 9.0,
+		"gravity": 520.0,
+		"bounce": 0.7,
+		"slide": 0.985,
+		"stop_speed": 14.0,
+		"max_time": 9.0,
+		"cooldown": 0.18
+	},
+	"sets": [
+		{
+			"id": "lab",
+			"name": "The Lab"
+		},
+		{
+			"id": "tower",
+			"name": "The Tower"
+		},
+		{
+			"id": "vault",
+			"name": "The Vault"
+		}
+	],
+	"themes": [
+		{
+			"id": "lab",
+			"name": "Lab",
+			"opens_at": 0,
+			"wall": "DCE4EC",
+			"floor": "C5D0DB",
+			"back": "EDF2F6",
+			"line": "B5C2CF"
+		},
+		{
+			"id": "night",
+			"name": "Night shift",
+			"opens_at": 5,
+			"wall": "2C3B5C",
+			"floor": "24324F",
+			"back": "1D2944",
+			"line": "3A4C72"
+		},
+		{
+			"id": "garden",
+			"name": "Greenhouse",
+			"opens_at": 10,
+			"wall": "CFE3CF",
+			"floor": "B6D3B5",
+			"back": "EEF6EC",
+			"line": "A6C6A4"
+		}
+	],
+	"levels": [
+		{
+			"id": "first_jump",
+			"set": "lab",
+			"name": "First Jump",
+			"walls": [
+				[
+					200.0,
+					460.0,
+					160.0,
+					20
+				],
+				[
+					250.0,
+					70.0,
+					20.0,
+					160.0
+				],
+				[
+					110.0,
+					210.0,
+					90.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					70.0
+				],
+				"v": [
+					70.0,
+					0.0
+				]
+			},
+			"goal": {
+				"at": [
+					40.0,
+					400.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						140,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						210,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						220
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						280.0,
+						480.0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						320
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						70,
+						0
+					],
+					"face": "down"
+				}
+			],
+			"solution": {
+				"pair": [
+					0,
+					6
+				],
+				"spots": []
+			},
+			"par_bounces": 0
+		},
+		{
+			"id": "bank_shot",
+			"set": "lab",
+			"name": "Bank Shot",
+			"walls": [
+				[
+					90.0,
+					180.0,
+					20.0,
+					310.0
+				],
+				[
+					80.0,
+					320.0,
+					100.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					80.0
+				],
+				"v": [
+					100.0,
+					10.0
+				]
+			},
+			"goal": {
+				"at": [
+					130.0,
+					230.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						280,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						280,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						130.0,
+						320.0
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						120
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						0,
+						500
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				}
+			],
+			"solution": {
+				"pair": [
+					0,
+					2
+				],
+				"spots": []
+			},
+			"par_bounces": 1
+		},
+		{
+			"id": "over_the_wall",
+			"set": "lab",
+			"name": "Over the Wall",
+			"walls": [
+				[
+					110.0,
+					260.0,
+					20.0,
+					200.0
+				],
+				[
+					200.0,
+					390.0,
+					130.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					70.0
+				],
+				"v": [
+					-60.0,
+					-50.0
+				]
+			},
+			"goal": {
+				"at": [
+					40,
+					360.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						140,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						420
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						265.0,
+						390.0
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						210,
+						560
+					],
+					"face": "up"
+				}
+			],
+			"solution": {
+				"pair": [
+					2,
+					3
+				],
+				"spots": []
+			},
+			"par_bounces": 1
+		},
+		{
+			"id": "up_and_away",
+			"set": "lab",
+			"name": "Up and Away",
+			"walls": [
+				[
+					230.0,
+					220.0,
+					20.0,
+					160.0
+				],
+				[
+					50.0,
+					420.0,
+					100.0,
+					20
+				],
+				[
+					140.0,
+					120.0,
+					140.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					90.0
+				],
+				"v": [
+					130.0,
+					-60.0
+				]
+			},
+			"goal": {
+				"at": [
+					70.0,
+					260.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						210.0,
+						120.0
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						320
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						250.0,
+						300.0
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						70,
+						0
+					],
+					"face": "down"
+				}
+			],
+			"solution": {
+				"pair": [
+					1,
+					3
+				],
+				"spots": []
+			},
+			"par_bounces": 1
+		},
+		{
+			"id": "long_drop",
+			"set": "lab",
+			"name": "Long Drop",
+			"walls": [
+				[
+					60.0,
+					260.0,
+					120.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					70.0
+				],
+				"v": [
+					-110.0,
+					30.0
+				]
+			},
+			"goal": {
+				"at": [
+					170.0,
+					210.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						220
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						360,
+						220
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						70,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						120
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						320
+					],
+					"face": "left"
+				}
+			],
+			"solution": {
+				"pair": [
+					0,
+					3
+				],
+				"spots": []
+			},
+			"par_bounces": 1
+		},
+		{
+			"id": "side_door",
+			"set": "tower",
+			"name": "Side Door",
+			"walls": [
+				[
+					120.0,
+					240.0,
+					20.0,
+					150.0
+				],
+				[
+					180.0,
+					400.0,
+					120.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					50.0
+				],
+				"v": [
+					-140.0,
+					30.0
+				]
+			},
+			"goal": {
+				"at": [
+					40,
+					210.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						280,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						70,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						120.0,
+						315.0
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						240.0,
+						400.0
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						0,
+						320
+					],
+					"face": "right"
+				}
+			],
+			"solution": {
+				"pair": [
+					1,
+					5
+				],
+				"spots": []
+			},
+			"par_bounces": 1
+		},
+		{
+			"id": "ceiling_fall",
+			"set": "tower",
+			"name": "Ceiling Fall",
+			"walls": [
+				[
+					70.0,
+					460.0,
+					130.0,
+					20
+				],
+				[
+					10.0,
+					400.0,
+					170.0,
+					20
+				],
+				[
+					160.0,
+					70.0,
+					20.0,
+					200.0
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					90.0
+				],
+				"v": [
+					70.0,
+					-90.0
+				]
+			},
+			"goal": {
+				"at": [
+					290.0,
+					330.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						320
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						280,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						210,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						95.0,
+						400.0
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						135.0,
+						480.0
+					],
+					"face": "down"
+				}
+			],
+			"solution": {
+				"pair": [
+					2,
+					5
+				],
+				"spots": []
+			},
+			"par_bounces": 2
+		},
+		{
+			"id": "ricochet",
+			"set": "tower",
+			"name": "Ricochet",
+			"walls": [
+				[
+					110.0,
+					160.0,
+					100.0,
+					20
+				],
+				[
+					240.0,
+					110.0,
+					20.0,
+					260.0
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					60.0
+				],
+				"v": [
+					-120.0,
+					0.0
+				]
+			},
+			"goal": {
+				"at": [
+					40,
+					270.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						240.0,
+						240.0
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						280,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						160.0,
+						160.0
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						70,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						220
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						0,
+						320
+					],
+					"face": "right"
+				}
+			],
+			"solution": {
+				"pair": [
+					1,
+					2
+				],
+				"spots": []
+			},
+			"par_bounces": 3
+		},
+		{
+			"id": "mind_the_gap",
+			"set": "tower",
+			"name": "Mind the Gap",
+			"walls": [
+				[
+					120.0,
+					400.0,
+					160.0,
+					20
+				],
+				[
+					130.0,
+					260.0,
+					20.0,
+					240.0
+				],
+				[
+					200.0,
+					120.0,
+					20.0,
+					250.0
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					60.0
+				],
+				"v": [
+					-140.0,
+					0.0
+				]
+			},
+			"goal": {
+				"at": [
+					180.0,
+					190.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						200.0,
+						420.0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						140,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						120
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						220
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						70,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				}
+			],
+			"pits": [
+				[
+					190.0,
+					260.0
+				]
+			],
+			"solution": {
+				"pair": [
+					5,
+					7
+				],
+				"spots": []
+			},
+			"par_bounces": 2
+		},
+		{
+			"id": "double_back",
+			"set": "tower",
+			"name": "Double Back",
+			"walls": [
+				[
+					100.0,
+					130.0,
+					110.0,
+					20
+				],
+				[
+					170.0,
+					300.0,
+					20.0,
+					220.0
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					60.0
+				],
+				"v": [
+					-110.0,
+					-90.0
+				]
+			},
+			"goal": {
+				"at": [
+					40,
+					350.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						0,
+						220
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						320
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						210,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						360,
+						420
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						170.0,
+						410.0
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				}
+			],
+			"solution": {
+				"pair": [
+					1,
+					3
+				],
+				"spots": []
+			},
+			"par_bounces": 4
+		},
+		{
+			"id": "two_rooms",
+			"set": "vault",
+			"name": "Two Rooms",
+			"walls": [
+				[
+					120.0,
+					230.0,
+					20.0,
+					220.0
+				],
+				[
+					170.0,
+					230.0,
+					20.0,
+					170.0
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					80.0
+				],
+				"v": [
+					-130.0,
+					0.0
+				]
+			},
+			"goal": {
+				"at": [
+					40,
+					190.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						360,
+						320
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						120
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						210,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						70,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						190.0,
+						315.0
+					],
+					"face": "right"
+				}
+			],
+			"solution": {
+				"pair": [
+					2,
+					7
+				],
+				"spots": []
+			},
+			"par_bounces": 2
+		},
+		{
+			"id": "pit_stop",
+			"set": "vault",
+			"name": "Pit Stop",
+			"walls": [
+				[
+					160.0,
+					390.0,
+					110.0,
+					20
+				],
+				[
+					250.0,
+					0.0,
+					20.0,
+					250.0
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					60.0
+				],
+				"v": [
+					80.0,
+					-70.0
+				]
+			},
+			"goal": {
+				"at": [
+					240.0,
+					290.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						360,
+						320
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						140,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						360,
+						120
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						215.0,
+						410.0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						70,
+						0
+					],
+					"face": "down"
+				}
+			],
+			"pits": [
+				[
+					140.0,
+					280.0
+				]
+			],
+			"solution": {
+				"pair": [
+					1,
+					7
+				],
+				"spots": []
+			},
+			"par_bounces": 2
+		},
+		{
+			"id": "moving_wall",
+			"set": "vault",
+			"name": "Moving Wall",
+			"walls": [
+				[
+					170.0,
+					240.0,
+					20.0,
+					150.0
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					80.0
+				],
+				"v": [
+					100.0,
+					-20.0
+				]
+			},
+			"goal": {
+				"at": [
+					320,
+					420.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						500
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						170.0,
+						315.0
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						360,
+						120
+					],
+					"face": "left"
+				}
+			],
+			"pits": [
+				[
+					140.0,
+					290.0
+				]
+			],
+			"blockers": [
+				{
+					"h": 100,
+					"spots": [
+						[
+							210.0,
+							290.0
+						],
+						[
+							160.0,
+							290.0
+						]
+					],
+					"w": 20
+				}
+			],
+			"solution": {
+				"pair": [
+					3,
+					5
+				],
+				"spots": [
+					1
+				]
+			},
+			"par_bounces": 2
+		},
+		{
+			"id": "gatekeeper",
+			"set": "vault",
+			"name": "Gatekeeper",
+			"walls": [
+				[
+					160.0,
+					180.0,
+					130.0,
+					20
+				]
+			],
+			"launcher": {
+				"at": [
+					320,
+					100.0
+				],
+				"v": [
+					-100.0,
+					-10.0
+				]
+			},
+			"goal": {
+				"at": [
+					150.0,
+					410.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						360,
+						220
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						280,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						0,
+						420
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						140,
+						560
+					],
+					"face": "up"
+				}
+			],
+			"blockers": [
+				{
+					"h": 100,
+					"spots": [
+						[
+							140.0,
+							220.0
+						],
+						[
+							240.0,
+							240.0
+						]
+					],
+					"w": 20
+				}
+			],
+			"solution": {
+				"pair": [
+					0,
+					3
+				],
+				"spots": [
+					1
+				]
+			},
+			"par_bounces": 4
+		},
+		{
+			"id": "grand_finale",
+			"set": "vault",
+			"name": "Grand Finale",
+			"walls": [
+				[
+					230.0,
+					50.0,
+					20.0,
+					200.0
+				],
+				[
+					190.0,
+					180.0,
+					20.0,
+					250.0
+				],
+				[
+					120.0,
+					140.0,
+					20.0,
+					260.0
+				]
+			],
+			"launcher": {
+				"at": [
+					40,
+					50.0
+				],
+				"v": [
+					170.0,
+					-90.0
+				]
+			},
+			"goal": {
+				"at": [
+					320,
+					310.0
+				],
+				"r": 24
+			},
+			"slots": [
+				{
+					"at": [
+						360,
+						500
+					],
+					"face": "left"
+				},
+				{
+					"at": [
+						140.0,
+						270.0
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						220
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						320
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						0,
+						120
+					],
+					"face": "right"
+				},
+				{
+					"at": [
+						140,
+						0
+					],
+					"face": "down"
+				},
+				{
+					"at": [
+						70,
+						560
+					],
+					"face": "up"
+				},
+				{
+					"at": [
+						250.0,
+						150.0
+					],
+					"face": "right"
+				}
+			],
+			"pits": [
+				[
+					140.0,
+					280.0
+				]
+			],
+			"solution": {
+				"pair": [
+					1,
+					7
+				],
+				"spots": []
+			},
+			"par_bounces": 3
+		}
+	]
+}
