@@ -1,0 +1,52 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+
+=== Portal Panic tests (Godot 4.7.2-stable (official)) ===
+PASS  test_compile.gd::test_every_script_compiles  (51 checks, 349 ms)
+PASS  test_flow.gd::test_full_screen_flow_and_state_machine  (41 checks, 202 ms)
+PASS  test_kit.gd::test_music_and_sound_volumes_are_independent_and_can_mute  (10 checks, 0 ms)
+PASS  test_kit.gd::test_reduce_motion_switch_disables_slow_motion  (4 checks, 1 ms)
+PASS  test_kit.gd::test_vibration_switch  (2 checks, 0 ms)
+PASS  test_kit.gd::test_larger_text_scales_fonts  (2 checks, 0 ms)
+PASS  test_kit.gd::test_reset_progress_clears_progress_but_keeps_settings  (13 checks, 1 ms)
+PASS  test_kit.gd::test_flush_saves_every_change_even_without_commit  (7 checks, 2 ms)
+PASS  test_kit.gd::test_game_needs_no_network  (389 checks, 7 ms)
+PASS  test_portal.gd::test_t01_portals_only_go_on_valid_surfaces  (117 checks, 1 ms)
+PASS  test_portal.gd::test_t02_portals_keep_the_speed  (3 checks, 2 ms)
+PASS  test_portal.gd::test_t03_cooldown_prevents_reentry_loops  (4 checks, 4 ms)
+PASS  test_portal.gd::test_t04_the_ball_never_clips_into_a_wall  (4 checks, 1203 ms)
+PASS  test_portal.gd::test_t05_reset_restores_exact_positions  (7 checks, 5 ms)
+PASS  test_portal.gd::test_t06_every_chamber_has_a_reference_solution  (62 checks, 57 ms)
+PASS  test_portal.gd::test_stars_unlocks_and_themes  (13 checks, 2 ms)
+PASS  test_portal.gd::test_save_repair  (8 checks, 0 ms)
+PASS  test_portal.gd::test_random_stress  (1 checks, 507 ms)
+PASS  test_save_store.gd::test_first_launch_uses_defaults_without_a_file  (4 checks, 1 ms)
+PASS  test_save_store.gd::test_round_trip_preserves_types_and_values  (11 checks, 0 ms)
+PASS  test_save_store.gd::test_write_is_atomic_and_keeps_a_backup  (7 checks, 1 ms)
+PASS  test_save_store.gd::test_corrupt_main_file_recovers_from_backup  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_unreadable_save_resets_to_defaults_without_crashing  (18 checks, 4 ms)
+PASS  test_save_store.gd::test_invalid_fields_are_repaired_field_by_field  (10 checks, 0 ms)
+PASS  test_save_store.gd::test_partially_valid_save_keeps_the_good_fields  (4 checks, 0 ms)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+WARNING: Exponent too high
+     at: built_in_strtod (core/string/ustring.cpp:2553)
+     GDScript backtrace (most recent call first):
+         [0] _read_dict (res://kit/save_store.gd:129)
+         [1] load_data (res://kit/save_store.gd:40)
+         [2] test_non_finite_numbers_are_rejected (res://tests/test_save_store.gd:130)
+         [3] run (res://kit/testing/runner.gd:52)
+PASS  test_save_store.gd::test_non_finite_numbers_are_rejected  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_migration_hook_runs_for_older_versions  (5 checks, 0 ms)
+PASS  test_save_store.gd::test_sanitize_hook_applies_domain_rules  (2 checks, 1 ms)
+PASS  test_save_store.gd::test_reset_can_keep_selected_keys  (2 checks, 0 ms)
+PASS  test_save_store.gd::test_repeated_saves_and_loads_are_stable  (13 checks, 65 ms)
+
+RESULT: 30 passed, 0 failed, 818 checks, 2.42 s
+STATUS: PASS
+
